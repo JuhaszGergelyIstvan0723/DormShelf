@@ -1,0 +1,2 @@
+# Feladatok
+__Pali__: 
