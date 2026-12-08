@@ -1,2 +1,5 @@
 # Feladatok
-__Pali__: 
+2026.12.08
+
+## Félix: 
+- Weboldal sílusának kinézete
