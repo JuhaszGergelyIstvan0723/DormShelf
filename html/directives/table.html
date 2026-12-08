@@ -1,0 +1,25 @@
+<div class="container">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Cím</th>
+          <th>Műfaj</th>
+          <th>Típus</th>
+          <th>Darab</th>
+          <th>Műveletek</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr ng-repeat="x in books track by $index">
+          <td>{{x.cim}}</td>
+          <td>{{x.mufaj}}</td>
+          <td>{{x.tipus}}</td>
+          <td>{{x.db}}</td>
+          <td>
+            <button class="btn btn-danger" id="{{x.id}}">Törlés</button>
+            <button type="button" class="btn btn-warning" id="{{x.id}}" data-bs-toggle="modal" ng-click="modifyPre(x.id)" data-bs-target="#exampleModal">Módosítás</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+</div>

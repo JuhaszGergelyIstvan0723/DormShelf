@@ -1,0 +1,124 @@
+<div class="container mt-4">
+  <div class="row justify-content-center w-auto">
+    <h1 class="text-center">Könyveink</h1>
+  </div>
+  <div class="row justify-content-center w-auto border border-2  border-info  bg-info bg-10 rounded-pill mt-4 py-4">
+    <dialog class="md:drawer drawer-start border-2 border-info bg-info bg-10" tabindex="-1" id="filter"
+      aria-labelledby="filterLabel">
+      <div class="drawer-header">
+        <h5 class="drawer-title" id="filterLabel">Filter</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
+      </div>
+      <div class="drawer-body">
+        <div class="container">
+          <div class="row justify-content-center w-auto">
+            <form name="bookFilter" class="md:d-flex sm:d-inline-block w-75 sm:place-items-stretch md:place-items-end">
+              <div class="m-2">
+                <label for="tupus" class="form-label">Típus</label>
+                <select id="tipus" name="tipus" class="form-control border-info bg-info bg-10 fg-info"
+                  ng-model="filters.tipus" ng-disabled="filters.mufaj"
+                  ng-options="x as x.nev for x in types track by x.id" ng-change="getGenre()">
+                  <option class="bg-black" selected value="">Összes</option>
+                </select>
+              </div>
+              <div class="m-2">
+                <label for="mufaj" class="form-label">Műfaj</label>
+                <select id="mufaj" ng-disabled="!filters.tipus" name="mufaj" ng-model="filters.mufaj"
+                  class="form-control border-info bg-info bg-10 fg-info"
+                  ng-options="x as x.nev for x in genre track by x.id">
+                  <option value="">Összes</option>
+                </select>
+              </div>
+              <div class="m-2 md:mx-5">
+                <input type="checkbox" class="check border-info" id="elerheto" ng-model="filters.elerheto">
+                <label for="elerheto" class="form-label">Elérhetőség</label>
+              </div>
+              <div class="m-2 sm:ms-auto">
+                <label class="form-label" for="cim">
+                  Keresés
+                </label>
+                <input type="search" ng-model="filters.search" class="form-control border-info bg-info bg-10 fg-info">
+              </div>
+
+            </form>
+          </div>
+          <div class="row">
+            <div class="d-flex justify-content-center">
+              <button class="btn-outline theme-info w-75" type="button"
+                ng-if="filters.tipus||filters.mufaj||filters.search||!filters.elerheto" ng-click="filtersCancel()">
+                <i class="fa-solid fa-md fa-filter-circle-xmark"></i>
+                Filterek törlése
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </dialog>
+    <!-- Filter chips -->
+
+    <div class="mt-2 p-2 d-flex flex-wrap justify-content-center"
+      ng-if="filters.tipus||filters.mufaj||filters.search||!filters.elerheto">
+      <span class="text-break">Filterek:</span>
+      <span class="chip md:fs-md sm:fs-sm" ng-if="filters.tipus">
+        Típus: {{filters.tipus.nev}}
+        <button type="button" class="chip-dismiss" aria-label="Remove" ng-click="filters.tipus=null">
+          <i class="fa-solid fa-x"></i>
+        </button>
+      </span>
+      <span class="chip md:fs-md sm:fs-sm" ng-if="filters.mufaj">
+        Mufaj: {{filters.mufaj.nev}}
+        <button type="button" class="chip-dismiss" aria-label="Remove" ng-click="filters.mufaj=null">
+          <i class="fa-solid fa-x"></i>
+        </button>
+      </span>
+      <span class="chip md:fs-md sm:fs-sm" ng-if="!filters.elerheto">
+        Nem elérhetők
+        <button type="button" class="chip-dismiss" aria-label="Remove" ng-click="filters.elerheto=true">
+          <i class="fa-solid fa-x"></i>
+        </button>
+      </span>
+      <span class="chip md:fs-md sm:fs-sm" ng-if="filters.search">
+        Keresés: {{filters.search}}
+        <button type="button" class="chip-dismiss" aria-label="Remove" ng-click="filters.search=''">
+          <i class="fa-solid fa-x"></i>
+        </button>
+      </span>
+    </div>
+
+    <!-- filter button -->
+    <div class="justify-content-center w-auto d-flex">
+      <div class="m-2 ms-auto">
+        <button class="btn-solid theme-primary md:d-none" type="button" data-bs-toggle="drawer"
+          data-bs-target="#filter" aria-controls="filter" aria-expanded="false">
+          <i class="fa-solid fa-filter fa-md"></i>
+          Filter
+        </button>
+
+      </div>
+    </div>
+  </div>
+  <div class="row mt-5 justify-content-center w-auto">
+    <section ng-repeat="x in filteredBooks = (books | filter:{
+             cim: filters.search,
+             tipus_id: filters.tipus.id || undefined,
+             mufaj_id: filters.mufaj.id || undefined,
+             db: (filters.elerheto ? '!0' : undefined)
+           }) track by $index" class="card m-3 border-info" style="max-width: 320px">
+      <!-- <img src="..." class="card-img-top" alt="..."> -->
+      <div class="card-body">
+        <h4 class="card-title">{{x.cim}}</h4>
+        <p class="card-text">Tipus: {{x.tipus}}</p>
+        <p class="card-text">Műfaj: {{x.mufaj}}</p>
+        <p class="card-text">{{x.db>0?'Elérhető':'Nem elérhető'}}</p>
+      </div>
+    </section>
+    <!-- Responses -->
+    <div ng-if="(filteredBooks.length === 0)||(!books)"
+      class="border border-2 rounded-pill border-warning bg-warning bg-10 align-items-center">
+      <div class="m-5">
+        <p class="text-center" ng-if="!books">{{status}}</p>
+        <p class="text-center" ng-if="filteredBooks.length === 0">Nincs ilyen könyv!</p>
+      </div>
+    </div>
+  </div>
+</div>
