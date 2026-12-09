@@ -2,16 +2,16 @@
 require_once("../../common/php/environment.php");
 
 $args= Util::getArgs();
-$conn=new Database("konyvtar");
+$conn=new Database();
 
 //Tipusok kiválasztása
 $sql="SELECT
-          `id`,
-          `nev`
-      FROM
-          `mufajok`
-      WHERE
-          `tipus_id`=:id;";
+					`id`,
+					`name`
+			FROM
+					`genres`
+			WHERE
+					`type_id`=:id;";
 $result=$conn->execute($sql,$args);
 
 $conn=null;

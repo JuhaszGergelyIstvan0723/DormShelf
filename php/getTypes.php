@@ -1,10 +1,10 @@
 <?php
 require_once("../../common/php/environment.php");
 
-$conn=new Database("konyvtar");
+$conn=new Database();
 
 //Tipusok kiválasztása
-$sql="SELECT `id`,`nev` FROM `tipusok`;";
+$sql="SELECT `id`, `name` FROM `types`";
 $result=$conn->execute($sql);
 
 $conn=null;

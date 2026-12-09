@@ -17,7 +17,7 @@
                 <label for="tupus" class="form-label">Típus</label>
                 <select id="tipus" name="tipus" class="form-control border-info bg-info bg-10 fg-info"
                   ng-model="filters.tipus" ng-disabled="filters.mufaj"
-                  ng-options="x as x.nev for x in types track by x.id" ng-change="getGenre()">
+                  ng-options="x as x.name for x in types track by x.id" ng-change="getGenre()">
                   <option class="bg-black" selected value="">Összes</option>
                 </select>
               </div>
@@ -25,7 +25,7 @@
                 <label for="mufaj" class="form-label">Műfaj</label>
                 <select id="mufaj" ng-disabled="!filters.tipus" name="mufaj" ng-model="filters.mufaj"
                   class="form-control border-info bg-info bg-10 fg-info"
-                  ng-options="x as x.nev for x in genre track by x.id">
+                  ng-options="x as x.name for x in genre track by x.id">
                   <option value="">Összes</option>
                 </select>
               </div>
@@ -99,17 +99,17 @@
   </div>
   <div class="row mt-5 justify-content-center w-auto">
     <section ng-repeat="x in filteredBooks = (books | filter:{
-             cim: filters.search,
-             tipus_id: filters.tipus.id || undefined,
-             mufaj_id: filters.mufaj.id || undefined,
-             db: (filters.elerheto ? '!0' : undefined)
+             title: filters.search,
+             type_id: filters.tipus.id || undefined,
+             genre_id: filters.mufaj.id || undefined,
+             quantity: (filters.elerheto ? '!0' : undefined)
            }) track by $index" class="card m-3 border-info" style="max-width: 320px">
       <!-- <img src="..." class="card-img-top" alt="..."> -->
       <div class="card-body">
-        <h4 class="card-title">{{x.cim}}</h4>
-        <p class="card-text">Tipus: {{x.tipus}}</p>
-        <p class="card-text">Műfaj: {{x.mufaj}}</p>
-        <p class="card-text">{{x.db>0?'Elérhető':'Nem elérhető'}}</p>
+        <h4 class="card-title">{{x.title}}</h4>
+        <p class="card-text">Tipus: {{x.type}}</p>
+        <p class="card-text">Műfaj: {{x.genre}}</p>
+        <p class="card-text">{{x.quantity>0?'Elérhető':'Nem elérhető'}}</p>
       </div>
     </section>
     <!-- Responses -->

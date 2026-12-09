@@ -2,8 +2,8 @@
 ## 2026.12.08
 
 ### Félix: 
-- Trello kezelése [x]
-- Oldal logói [x]
+- Trello kezelése (KÉSZ)
+- Oldal logói (KÉSZ)
 
 ## 2026.12.09
 ### Félix
