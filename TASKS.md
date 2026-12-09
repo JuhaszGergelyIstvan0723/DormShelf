@@ -1,5 +1,15 @@
 # Feladatok
-2026.12.08
+## 2026.12.08
 
-## Félix: 
-- Weboldal sílusának kinézete
+### Félix: 
+- Trello kezelése (KÉSZ)
+- Oldal logói (KÉSZ)
+
+## 2026.12.09
+### Félix
+- Könyv borítók gyüjtése
+- WireFrame
+
+### Gergely
+- Könyv adatok felvétele
+
