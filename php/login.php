@@ -2,17 +2,17 @@
 require_once("../../common/php/environment.php");
 $args=Util::getArgs();
 
-$conn=new Database("konyvtar");
+$conn=new Database();
 
 $sql="SELECT
           `id`,
-          `nev`,
+          `name`,
           `email`,
-          `jelszo`,
-          `tipus`,
-          `kolcsonozhet`
+          `password`,
+          `type`,
+          `membership`
       FROM
-          `felhasznalok`
+          `users`
       WHERE
         `email`= :email
       LIMIT 1;";
@@ -24,16 +24,10 @@ if(!$result)
   Util::setError("Nincs Ilyen felahsználó");
 $result=$result[0];
 
-if(!password_verify($args["password"],$result["jelszo"]))
+if(!password_verify($args["password"],$result["password"]))
   Util::setError("Nem jó jelszó!");
 
 $conn=null;
-$result=['id'=>$result["id"],
-           'nev'=>$result["nev"],
-           'email'=>$result["email"],
-           'password'=>$result["jelszo"],
-           'type'=>$result["tipus"],
-           'kolcsonozhet'=>$result["kolcsonozhet"]];
 
 unset($result["password"]);
 Auth::set($result);
