@@ -1,48 +1,24 @@
-<div class="container mt-4">
-  <div class="row justify-content-center w-auto">
-    <h2 class="text-center" ng-if="auth.isLoggedIn()">Üdv, {{auth.getProp("nev")}}!</h2>
-    <div class="row mt-5">
-      <div id="rollPicker" class="carousel carousel-overlay slide">
-        <div class="carousel-inner rounded-5">
-          <div class="carousel-item active">
-            <div class="d-flex flex-column justify-content-center bg-muted-primary p-9 bg-30 rounded-5"
-              style="min-height: 320px;">
-              <h3>Böngéssz</h3>
-              <p class="fg-emphasis-secondary mb-3">Böngéssz kínálatunkban és találd meg a kedvenced!</p>
-              <div><a class="btn-solid theme-primary" ui-sref="konyvek">Könyveink</a></div>
-            </div>
-          </div>
-          <div class="carousel-item" ng-if="auth.isAdmin()">
-            <div class="d-flex flex-column justify-content-center bg-subtle-success p-9 bg-muted-info bg-30 rounded-5"
-              style="min-height: 320px;">
-              <h3>Admin</h3>
-              <p class="fg-emphasis-secondary mb-3">Kezeld a készletet és a kölcsönzéseket!</p>
-              <div><a class="btn-solid theme-info" href="#">Admin felület</a></div>
-            </div>
-          </div>
-        </div>
-        <div class="carousel-overlay-controls m-4">
-          <div class="d-flex justify-content-center gap-2">
-            <button class="btn-icon btn-sm" type="button" data-bs-target="#rollPicker" data-bs-slide="prev"
-              style="--bs-carousel-control-icon-width: 1rem;">
-              <span class="carousel-icon-prev" aria-hidden="true"></span>
-              <span class="visually-hidden">Previous</span>
-            </button>
-            <button class="btn-icon btn-sm" type="button" data-bs-target="#rollPicker" data-bs-slide="next"
-              style="--bs-carousel-control-icon-width: 1rem;">
-              <span class="carousel-icon-next" aria-hidden="true"></span>
-              <span class="visually-hidden">Next</span>
-            </button>
-          </div>
-          <div class="carousel-indicators">
-            <button type="button" data-bs-target="#rollPicker" data-bs-slide-to="0" class="active bg-white"
-              aria-current="true" aria-label="Böngészés"></button>
-            <button type="button" data-bs-target="#rollPicker" data-bs-slide-to="1" aria-label="Admin" class="bg-white" ng-if="auth.isAdmin()"></button>
-          </div>
+
+<section class="dorm-hero position-relative d-flex align-items-center min-vh-100 overflow-hidden">
+  <img src="./img/png/other/hero.png" alt="" class="position-absolute top-0 start-0 w-100 h-100 object-fit-cover">
+  <div class="container position-relative z-1">
+    <div class="row justify-content-end">
+      <div class="lg:col-6">
+        <p class="hero-eyebrow text-uppercase mb-9">Kollégiumi könyvtár</p>
+        <h1 class="hero-title lh-1 mb-0">Dorm<br>Shelf</h1>
+        <p class="hero-italic lh-1 mb-9">Olvass bátran.</p>
+        <p class="hero-lead mb-10">
+         „Az olvasás révén olyan dolgok kelnek életre bennünk, amelyekről korábban nem is tudtunk; az olvasás maga az élet” - <b>Adam Kennedy</b>
+        </p>
+        <div class="d-flex flex-wrap gap-4">
+          <a class="hero-btn hero-btn-fill text-uppercase" ui-sref="konyvek">
+            Könyvek <i class="fa-solid fa-arrow-right"></i>
+          </a>
+          <a class="hero-btn text-uppercase" ui-sref="rolunk">
+            Rólunk <i class="fa-solid fa-arrow-right"></i>
+          </a>
         </div>
       </div>
-
     </div>
   </div>
-</div>
-</div>
+</section>

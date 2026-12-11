@@ -1,60 +1,59 @@
-<nav class="navbar md:navbar-expand bg-1 fg-2">
-  <div class="container-fluid">
-    <a class="navbar-brand" href="#">
+<nav class="navbar md:navbar-expand fixed-top bg-transparent pt-5" id="dormNav">
+  <div class="container rounded-9 py-3 px-6">
+    <a class="navbar-brand" ui-sref="home">
       <img src="./img/png/base/DormShelfNavbar.png" alt="Navbar home icon" class="img-fluid" style="max-height: 2rem;">
     </a>
-    <button class="btn-icon navbar-toggler" 
-            type="button" 
-            data-bs-toggle="drawer" 
-            data-bs-target="#navbarNavAltMarkup" 
-            aria-controls="navbarNavAltMarkup" 
-            aria-expanded="false" 
+    <button class="btn-icon navbar-toggler"
+            type="button"
+            data-bs-toggle="drawer"
+            data-bs-target="#navbarNavAltMarkup"
+            aria-controls="navbarNavAltMarkup"
+            aria-expanded="false"
             aria-label="Toggle navigation">
       <span class="navbar-toggler-icon" aria-hidden="true"></span>
     </button>
-    <dialog class="drawer drawer-end" 
-            tabindex="-1" 
-            id="navbarNavAltMarkup" 
+    <dialog class="drawer drawer-end"
+            tabindex="-1"
+            id="navbarNavAltMarkup"
             aria-labelledby="navbarNavAltMarkupLabel">
       <div class="drawer-header">
         <h5 class="drawer-title" id="navbarNavAltMarkupLabel">Menü</h5>
         <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
       </div>
       <div class="drawer-body">
-        <div class="nav nav-pills navbar-nav w-100">
-          <a class="nav-link" 
-             ui-sref-active="active" 
+        <div class="navbar-nav w-100 gap-2 md:align-items-center fw-medium">
+          <a class="nav-link md:ms-auto"
+             ui-sref-active="active"
              ui-sref="konyvek">Könyveink</a>
           <a class="nav-link"
-             ui-sref-active="active" 
+             ui-sref-active="active"
              ui-sref="rolunk">Rólunk</a>
           <!-- Ez utánni 2-őt jobra igazítani! -->
-          <a class="nav-link sm:ms-auto"
-            ui-sref-active="active" 
+          <a class="nav-link md:ms-auto"
+            ui-sref-active="active"
             ui-sref="bejelentkezes"
             ng-if="!auth.isLoggedIn()">
             <i class="fa-solid fa-user fa-md"></i>
           </a>
-          <a class="nav-link"
-            ui-sref-active="active" 
+          <a class="btn-solid theme-inverse rounded-pill px-5"
+            ui-sref-active="active"
             ui-sref="regisztracio"
             ng-if="!auth.isLoggedIn()">
             <i class="fa-solid fa-user-plus fa-md"></i>
           </a>
-          <a class="nav-link sm:ms-auto"
-            ui-sref-active="active" 
-            data-bs-toggle="dialog" 
+          <a class="nav-link md:ms-auto"
+            role="button"
+            data-bs-toggle="dialog"
             data-bs-target="#profilDialog"
             ng-if="auth.isLoggedIn()">
             <i class="fa-solid fa-user fa-md"></i>
           </a>
-          <a class="nav-link"
-            ui-sref-active="active" 
+          <a class="btn-solid theme-inverse rounded-pill px-5"
+            role="button"
             ng-if="auth.isLoggedIn()"
             ng-click="">
             <i class="fa-solid fa-right-from-bracket fa-md"></i>
           </a>
-          </div>
         </div>
       </div>
     </dialog>
