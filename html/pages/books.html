@@ -14,7 +14,7 @@
           <div class="row justify-content-center w-auto">
             <form name="bookFilter" class="md:d-flex sm:d-inline-block w-75 sm:place-items-stretch md:place-items-end">
               <div class="m-2">
-                <label for="tupus" class="form-label">Típus</label>
+                <label for="tipus" class="form-label">Típus</label>
                 <select id="tipus" name="tipus" class="form-control border-info bg-info bg-10 fg-info"
                   ng-model="filters.tipus" ng-disabled="filters.mufaj"
                   ng-options="x as x.name for x in types track by x.id" ng-change="getGenre()">
@@ -37,7 +37,7 @@
                 <label class="form-label" for="cim">
                   Keresés
                 </label>
-                <input type="search" ng-model="filters.search" class="form-control border-info bg-info bg-10 fg-info">
+                <input type="search" id="cim" ng-model="filters.search" class="form-control border-info bg-info bg-10 fg-info">
               </div>
 
             </form>
@@ -54,8 +54,8 @@
         </div>
       </div>
     </dialog>
-    <!-- Filter chips -->
 
+    <!-- Filter chips -->
     <div class="mt-2 p-2 d-flex flex-wrap justify-content-center"
       ng-if="filters.tipus||filters.mufaj||filters.search||!filters.elerheto">
       <span class="text-break">Filterek:</span>
@@ -104,7 +104,7 @@
              genre_id: filters.mufaj.id || undefined,
              quantity: (filters.elerheto ? '!0' : undefined)
            }) track by $index" class="card m-3 border-info" style="max-width: 320px">
-      <!-- <img src="..." class="card-img-top" alt="..."> -->
+      <img src="./img/png/covers/{{x.id}}.png" class="card-img-top" alt="...">
       <div class="card-body">
         <h4 class="card-title">{{x.title}}</h4>
         <p class="card-text">Tipus: {{x.type}}</p>

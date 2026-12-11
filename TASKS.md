@@ -13,3 +13,11 @@
 ### Gergely
 - Könyv adatok felvétele
 
+## 2026.12.11
+### Félix
+- Könyv borítók gyüjtése
+- WireFrame
+
+### Gergely
+- 
+
