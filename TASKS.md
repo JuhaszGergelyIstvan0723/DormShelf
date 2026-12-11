@@ -19,5 +19,5 @@
 - WireFrame
 
 ### Gergely
-- 
+- Könyvborítók tesztelése
 
