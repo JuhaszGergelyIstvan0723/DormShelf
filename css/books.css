@@ -1,7 +1,0 @@
-[data-bs-theme="dark"] select.form-control option {
-  background-color: #121212 !important;
-}
-
-[data-bs-theme="light"] select.form-control option {
-  background-color: #ffffff !important;
-}
