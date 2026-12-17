@@ -1,0 +1,57 @@
+/* Sötétzöld átmenet a kép fölött – jobb oldalon a legsötétebb, ott van a szöveg */
+.dorm-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(90deg, rgb(16 34 26 / .25) 0%, rgb(16 34 26 / .8) 50%, rgb(16 34 26 / .95) 100%),
+    linear-gradient(0deg, #10221a 0%, transparent 35%);
+}
+
+/* Felirat a cím fölött, előtte egy vonal */
+.hero-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font: 500 .8rem "DM Sans", sans-serif;
+  letter-spacing: .35em;
+  color: #c8a865;
+}
+.hero-eyebrow::before { content: ""; width: 2.5rem; height: 1px; background: currentColor; }
+
+.hero-title {
+  font: 800 clamp(3.5rem, 8vw, 7rem) "Archivo", sans-serif;
+  font-stretch: 125%;
+  letter-spacing: -.04em;
+  color: #f5f0e6;
+}
+.hero-italic {
+  font: italic clamp(3.5rem, 7.5vw, 6.5rem) "Instrument Serif", serif;
+  color: #c8a865;
+}
+.hero-lead {
+  max-width: 34rem;
+  font: 1.05rem/1.7 "DM Sans", sans-serif;
+  color: #d9ccb0;
+}
+
+/* Szögletes gombok, mint a mintán */
+.hero-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.1rem 1.75rem;
+  border: 1px solid rgb(245 240 230 / .35);
+  font: 500 .8rem "DM Sans", sans-serif;
+  letter-spacing: .3em;
+  color: #f5f0e6;
+  text-decoration: none;
+  transition: background-color .2s, border-color .2s;
+}
+.hero-btn:hover { background: rgb(245 240 230 / .08); border-color: #f5f0e6; color: #f5f0e6; }
+.hero-btn i { transition: transform .2s; }
+.hero-btn:hover i { transform: translateX(4px); }
+
+.hero-btn-fill { background: #c8a865; border-color: #c8a865; }
+.hero-btn-fill:hover { background: #c8a865; border-color: #c8a865; }

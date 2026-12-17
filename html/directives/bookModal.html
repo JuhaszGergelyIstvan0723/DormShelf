@@ -1,0 +1,45 @@
+<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h1 class="modal-title fs-5" id="exampleModalLabel">Modal title</h1>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form ng-repeat="m in details track by m.id">
+          <div class="mb-3">
+            <label for="cim" class="form-label">Cim:</label>
+            <input type="text" class="form-control" id="cim" value="{{m.cim}}">
+          </div>
+          <div class="mb-3">
+            <label for="vonalkod" class="form-label">Vonalkod:</label>
+            <input type="text" class="form-control" id="vonalkod" value="{{m.vonalkod}}">
+          </div>
+          <div class="mb-3">
+            <label for="db" class="form-label">Darab:</label>
+            <input type="number" class="form-control" id="db" value="{{m.db}}">
+          </div>
+          <div class="mb-3">
+            <label for="tipus" class="form-label">Tipus:</label>
+            <select id="tipus" class="form-select" value="{{x.tipus}}" ng-model="Stypes" ng-change="getGenre()">
+              <option value="" selected hidden>-- Kérem válasszon --</option>
+              <option ng-repeat="x in types track by $index" value="{{m.id}}">{{x.nev}}</option>
+            </select>
+          </div>
+          <div class="mb-3 pb-3">
+            <label for="mufaj" class="form-label">Mufaj:</label>
+            <select id="mufaj" class="form-select" value="{{x.mufaj}}" ng-disabled="!Stypes">
+              <option selected hidden>-- Kérem válasszon --</option>
+              <option ng-repeat="x in genres track by $index" value="{{m.id}}">{{x.nev}}</option>
+            </select>
+          </div>
+          <hr>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-primary">Save changes</button>
+      </div>
+    </div>
+  </div>
+</div>

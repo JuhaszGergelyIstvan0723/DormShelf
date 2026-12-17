@@ -1,0 +1,135 @@
+<!-- Folytatni!!! -->
+<dialog class="dialog dialog-md rounded-4 border-0 shadow-lg p-0" id="profilDialog">
+  <!-- Fejléc -->
+  <div class="dialog-header bg-body-tertiary px-4 py-3 d-flex align-items-center justify-content-between border-bottom">
+    <div class="d-flex align-items-center gap-2">
+      <i class="fa-solid fa-circle-user fs-4 fg-primary"></i>
+      <h5 class="dialog-title m-0 fw-bold">Üdv, {{userData.nev}}!</h5>
+    </div>
+    <button type="button" class="btn-close" data-bs-dismiss="dialog" aria-label="Bezárás"></button>
+  </div>
+
+  <!-- Törzs -->
+  <div class="dialog-body p-4">
+    
+    <!-- Tagsági státusz kártya -->
+    <div class="card bg-body-tertiary border-0 mb-4">
+      <div class="card-body d-flex align-items-center justify-content-between py-2 px-3">
+        <span class="fw-semibold fs-7">Tagság állapota:</span>
+        <span class="badge d-flex align-items-center gap-2 px-3 py-2 rounded-pill"
+              ng-class="userData.kolcsonozhet == 1 ? 'bg-success-subtle fg-success border border-success-subtle' : 'bg-danger-subtle fg-danger border border-danger-subtle'">
+          <i class="fa-solid fa-circle fs-8" 
+             ng-class="userData.kolcsonozhet == 1 ? 'fg-success' : 'fg-danger'"></i>
+          {{userData.kolcsonozhet == 1 ? 'Aktív (Kölcsönözhet)' : 'Inaktív'}}
+        </span>
+      </div>
+    </div>
+
+    <form name="profileForm" novalidate>
+      
+      <!-- Email-cím szekció -->
+      <div class="mb-4">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <label class="form-label fw-bold m-0">Email-cím</label>
+          <div class="form-check form-switch">
+            <input class="form-check-input" type="checkbox" role="switch" id="emailModify" ng-model="emailMody">
+            <label class="form-check-label fs-7" for="emailModify">Módosítás</label>
+          </div>
+        </div>
+
+        <!-- Alapértelmezett megtekintés -->
+        <div ng-if="!emailMody" class="p-2 bg-body-tertiary rounded border">
+          <i class="fa-solid fa-envelope me-2 text-muted"></i>
+          <span>{{userData.email}}</span>
+        </div>
+
+        <!-- Módosító mező (csak akkor látható, ha a kapcsoló be van kapcsolva) -->
+        <div ng-if="emailMody">
+          <div class="input-group">
+            <span class="input-group-text bg-body"><i class="fa-solid fa-envelope"></i></span>
+            <input type="email" 
+                   id="email" 
+                   name="userEmail"
+                   class="form-control" 
+                   ng-model="userData.email" 
+                   required>
+          </div>
+          <div class="form-text fs-7 fg-info mt-1">
+            <i class="fa-solid fa-circle-info me-1"></i>A módosítás elmentése után megerősítő e-mailt küldünk.
+          </div>
+        </div>
+      </div>
+
+      <hr class="my-4 opacity-25">
+
+      <!-- Jelszó módosítása szekció -->
+      <div class="mb-3">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h6 class="fw-bold m-0">
+            <i class="fa-solid fa-lock me-1"></i> Jelszó módosítása
+          </h6>
+          <div class="form-check form-switch">
+            <input class="form-check-input" type="checkbox" role="switch" id="passwordModify" ng-model="passwordMody">
+            <label class="form-check-label fs-7" for="passwordModify">Módosítás</label>
+          </div>
+        </div>
+        
+        <!-- Jelszó módosító mezők (csak ha a jelszó kapcsoló be van kapcsolva) -->
+        <div ng-if="passwordMody">
+          <div class="mb-3">
+            <label for="oldPassword" class="form-label fs-7 fw-semibold">Jelenlegi jelszó</label>
+            <input type="password" 
+                   id="oldPassword" 
+                   name="oldPassword"
+                   class="form-control" 
+                   ng-model="passwords.old" 
+                   placeholder="••••••••"
+                   required>
+          </div>
+
+          <div class="row g-2">
+            <div class="col-md-6 mb-2">
+              <label for="newPassword" class="form-label fs-7 fw-semibold">Új jelszó</label>
+              <input type="password" 
+                     id="newPassword" 
+                     name="newPassword"
+                     class="form-control" 
+                     ng-model="passwords.new" 
+                     placeholder="••••••••"
+                     required>
+            </div>
+            <div class="col-md-6 mb-2">
+              <label for="confirmPassword" class="form-label fs-7 fw-semibold">Új jelszó ismét</label>
+              <input type="password" 
+                     id="confirmPassword" 
+                     name="confirmPassword"
+                     class="form-control" 
+                     ng-model="passwords.confirm" 
+                     placeholder="••••••••"
+                     required>
+            </div>
+          </div>
+
+          <!-- Ellenőrző üzenetek -->
+          <div ng-if="passwords.new && passwords.confirm && passwords.new !== passwords.confirm" class="form-text fg-danger fs-7 mt-1">
+            <i class="fa-solid fa-triangle-exclamation me-1"></i> A két új jelszó nem egyezik meg!
+          </div>
+          <div ng-if="passwords.new && passwords.confirm && passwords.new === passwords.confirm" class="form-text fg-success fs-7 mt-1">
+            <i class="fa-solid fa-circle-check me-1"></i> A jelszavak megegyeznek.
+          </div>
+        </div>
+      </div>
+
+    </form>
+  </div>
+
+  <!-- Lábléc -->
+  <div class="dialog-footer bg-body-tertiary px-4 py-3 d-flex justify-content-end gap-2 border-top">
+    <button type="button" class="btn btn-outline-secondary px-4 rounded-3" data-bs-dismiss="dialog">Mégse</button>
+    <button type="button" 
+            class="btn btn-primary px-4 rounded-3 d-flex align-items-center gap-2" 
+            ng-disabled="profileForm.$invalid || (passwordMody && passwords.new !== passwords.confirm)">
+      <i class="fa-solid fa-floppy-disk"></i> Mentés
+    </button>
+  </div>
+</dialog>
