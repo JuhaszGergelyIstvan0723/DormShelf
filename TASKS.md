@@ -31,3 +31,25 @@
 ### Gergely
 - egyesülés kép javítása (KÉSZ)
 - figma előkészítés (KÉSZ)
+
+## 2026.12.11
+### Félix
+- Könyv borítók gyüjtése (KÉSZ)
+- WireFrame
+
+### Gergely
+- Könyvborítók tesztelése
+
+## 2026.12.16
+### Félix
+- WireFrame
+
+### Gergely
+- Figma előkészítése 
+
+## 2026.12.17
+### Félix
+- WireFrame
+
+### Gergely
+- Projekt javítása (reset)(KÉSZ)
