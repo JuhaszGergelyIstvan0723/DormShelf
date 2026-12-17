@@ -1,0 +1,17 @@
+/* Oldal tetején: keskeny, áttetsző, homályos háttér */
+#dormNav > .container {
+  max-width: 880px;               /* keskenyebb, középre igazított sáv */
+  background: rgb(255 255 255 / .6);
+  backdrop-filter: blur(12px);
+  transition: background .3s, box-shadow .3s;
+}
+
+/* Görgetés közben: fehér + árnyék + kék aláhúzás az aktív linken */
+#dormNav.scrolled > .container {
+  background: #fff;
+  box-shadow: 0 12px 30px -12px rgb(0 0 0 / .3);
+}
+#dormNav.scrolled .nav-link.active:not(:has(i)) {
+  text-decoration: underline 2px var(--bs-primary-base);
+  text-underline-offset: .6rem;
+}
